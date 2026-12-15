@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 여행 앱 기획 – 1일차</title>
+<style>
+  :root { --page:#fbf7f1; --surface:#fff; --line:#e6e0d6; --text:#1f2326; --sub:#62686e; --sea:#1f7a8c; --sea-deep:#14505c; --tangerine:#f28c28; }
+  @media (prefers-color-scheme: dark) { :root { --page:#121416; --surface:#1b1e21; --line:#2e3338; --text:#eef0f1; --sub:#a0a7ad; --sea:#3aa6ba; --sea-deep:#0e3a43; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--page); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif; line-height:1.6; word-break:keep-all; }
+  header { background:linear-gradient(135deg,var(--sea-deep),#1f7a8c); color:#fff; padding:48px 20px 56px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  .eyebrow { font-size:13px; font-weight:700; color:#ffd29a; }
+  h1 { margin:6px 0 8px; font-size:28px; letter-spacing:-0.5px; }
+  header p { margin:0; opacity:.9; }
+  main { padding:0 20px 48px; }
+  .cards { display:grid; gap:12px; margin-top:-28px; }
+  a.card { display:block; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 20px; text-decoration:none; color:inherit; transition:transform .1s, box-shadow .15s; }
+  a.card:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.08); }
+  .card .t { font-size:18px; font-weight:700; }
+  .card .d { color:var(--sub); font-size:14.5px; margin-top:4px; }
+  .card .go { color:var(--sea); font-weight:700; font-size:14px; margin-top:8px; display:inline-block; }
+  .note { margin-top:20px; font-size:13.5px; color:var(--sub); background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--tangerine); border-radius:12px; padding:12px 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">🍊 JEJU TRAVEL APP · DAY 1</div>
+    <h1>제주 여행 앱 기획 결과물</h1>
+    <p>설문 설계부터 결과 분석, 메뉴 구조까지 1일차에 만든 결과물을 모았습니다.</p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="cards">
+      <a class="card" href="report.html">
+        <div class="t">📊 설문 리포트</div>
+        <div class="d">응답자 50명의 문항별 결과, 핵심 인사이트 5가지, 대표 여행자 그룹 4가지</div>
+        <span class="go">리포트 보기 →</span>
+      </a>
+      <a class="card" href="survey.html">
+        <div class="t">📝 모바일 설문</div>
+        <div class="d">휴대폰에서 한 문항씩 넘기며 답하는 제주 여행 경험 설문 (10문항)</div>
+        <span class="go">설문 해 보기 →</span>
+      </a>
+      <a class="card" href="flow.html">
+        <div class="t">🌳 메뉴 구조도</div>
+        <div class="d">‘꼭 필요’ 기능 4개로 구성한 첫 버전 앱의 메뉴 구조</div>
+        <span class="go">구조도 보기 →</span>
+      </a>
+    </div>
+    <p class="note">⚠ 리포트의 숫자는 연습용으로 만든 가상 응답입니다. 설문 페이지에서 제출한 응답은 그 기기의 브라우저에만 저장되며 어디로도 전송되지 않습니다.</p>
+  </div>
+</main>
+</body>
+</html>

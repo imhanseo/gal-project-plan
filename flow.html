@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 여행 앱 메뉴 구조도</title>
+<style>
+  :root {
+    --page: #fbf7f1; --surface: #ffffff; --line: #c9c2b6; --border: #e6e0d6;
+    --text: #1f2326; --sub: #62686e;
+    --root-a: #14505c; --root-b: #1f7a8c;
+    --f1: #257de0; --f2: #f47230; --f3: #00b894; --f4: #f2a600; --aux: #8a9097;
+    --f1-soft: #e3effc; --f2-soft: #fdebe1; --f3-soft: #ddf6f0; --f4-soft: #fdf2d9; --aux-soft: #f0f1f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #121416; --surface: #1b1e21; --line: #4a5057; --border: #2e3338;
+      --text: #eef0f1; --sub: #a0a7ad; --root-a: #0e3a43; --root-b: #16606e;
+      --f1: #338ced; --f2: #e76624; --f3: #00a888; --f4: #d28e05; --aux: #8a9097;
+      --f1-soft: #16263a; --f2-soft: #3a2116; --f3-soft: #12302a; --f4-soft: #362a10; --aux-soft: #25292d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    word-break: keep-all; line-height: 1.45;
+  }
+  header { padding: 28px 24px 8px; max-width: 1280px; margin: 0 auto; }
+  header .eyebrow { font-size: 13px; font-weight: 700; color: var(--f2); }
+  header h1 { margin: 4px 0 6px; font-size: 26px; letter-spacing: -0.5px; }
+  header p { margin: 0; color: var(--sub); font-size: 14.5px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 13px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .legend i.aux { background: var(--aux-soft); border: 2px dashed var(--aux); }
+  .legend .link { display: inline-block; font-size: 11.5px; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--sub); }
+
+  .canvas { overflow-x: auto; padding: 24px 24px 40px; }
+  .tree { width: max-content; margin: 0 auto; }
+
+  /* ---------- 위에서 아래로 갈라지는 나무 ---------- */
+  .tree ul { position: relative; display: flex; justify-content: center; padding: 28px 0 0; margin: 0; list-style: none; }
+  .tree li { position: relative; display: flex; flex-direction: column; align-items: center; padding: 28px 10px 0; flex: 0 0 auto; }
+  .tree > ul { padding-top: 0; }
+  .tree > ul > li { padding-top: 0; }
+  /* 형제를 잇는 가로선 + 각 노드로 내려가는 세로선 */
+  .tree li::before, .tree li::after {
+    content: ""; position: absolute; top: 0; right: 50%; width: 50%; height: 28px; border-top: 2px solid var(--line);
+  }
+  .tree li::after { right: auto; left: 50%; border-left: 2px solid var(--line); margin-left: -1px; }
+  .tree li:only-child::before, .tree li:only-child::after { display: none; }
+  .tree li:only-child { padding-top: 0; }
+  .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+  .tree li:last-child::before { border-right: 2px solid var(--line); border-radius: 0 10px 0 0; margin-right: -1px; }
+  .tree li:first-child::after { border-radius: 10px 0 0 0; }
+  /* 부모에서 아래로 내려오는 선 */
+  .tree ul ul::before {
+    content: ""; position: absolute; top: 0; left: 50%; height: 28px; border-left: 2px solid var(--line); transform: translateX(-1px);
+  }
+
+  /* 3단계: 메뉴 아래로 세로로 매달린 잎 */
+  .tree ul ul ul { flex-direction: column; align-items: center; gap: 10px; padding-top: 18px; }
+  .tree ul ul ul::before { height: 100%; top: 0; bottom: 0; }
+  .tree ul ul ul > li { padding: 0; }
+  .tree ul ul ul > li::before, .tree ul ul ul > li::after { display: none; }
+  .tree ul ul ul > li > .node { width: 168px; }
+
+  .node {
+    position: relative; z-index: 1;
+    background: var(--surface); border: 2px solid var(--border); border-radius: 14px;
+    padding: 10px 12px; text-align: center; width: 132px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+  }
+  .node .t { font-weight: 700; font-size: 14.5px; }
+  .node .d { font-size: 12.5px; color: var(--sub); margin-top: 3px; }
+  .node .badge {
+    display: inline-block; font-size: 11px; font-weight: 800; color: #fff;
+    padding: 1px 8px; border-radius: 99px; margin-bottom: 5px;
+  }
+  .node .go {
+    display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--sub);
+    padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line);
+  }
+
+  .root {
+    background: linear-gradient(135deg, var(--root-a), var(--root-b)); color: #fff; border: 0;
+    padding: 16px 26px; width: 300px; border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(20,80,92,.25);
+  }
+  .root .t { font-size: 19px; }
+  .root .d { color: rgba(255,255,255,.85); font-size: 13px; }
+
+  .menu { padding: 12px 14px; width: 168px; }
+  .menu .t { font-size: 16px; }
+  .f1 > .node.menu { border-color: var(--f1); background: var(--f1-soft); } .f1 .badge { background: var(--f1); }
+  .f2 > .node.menu { border-color: var(--f2); background: var(--f2-soft); } .f2 .badge { background: var(--f2); }
+  .f3 > .node.menu { border-color: var(--f3); background: var(--f3-soft); } .f3 .badge { background: var(--f3); }
+  .f4 > .node.menu { border-color: var(--f4); background: var(--f4-soft); } .f4 .badge { background: #b67b00; }
+  .aux > .node.menu { border: 2px dashed var(--aux); background: var(--aux-soft); } .aux .badge { background: var(--aux); }
+  .f1 .node:not(.menu) { border-left: 4px solid var(--f1); }
+  .f2 .node:not(.menu) { border-left: 4px solid var(--f2); }
+  .f3 .node:not(.menu) { border-left: 4px solid var(--f3); }
+  .f4 .node:not(.menu) { border-left: 4px solid var(--f4); }
+  .aux .node:not(.menu) { border-style: dashed; }
+
+  .notes { max-width: 1280px; margin: 0 auto; padding: 0 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .note { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; font-size: 14px; }
+  .note h3 { margin: 0 0 6px; font-size: 15px; }
+  .note p, .note ul { margin: 0; color: var(--sub); }
+  .note ul { padding-left: 18px; }
+  .hint { text-align: center; font-size: 12.5px; color: var(--sub); margin-top: -18px; padding-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">🍊 MENU STRUCTURE</div>
+  <h1>제주 여행 앱 메뉴 구조도</h1>
+  <p>docs/기능목록.md의 <b>‘꼭 필요’ 기능 4개</b>만으로 구성한 첫 버전(MVP)의 메뉴 구조입니다. 앱을 열면 홈에서 시작합니다.</p>
+  <div class="legend">
+    <span><i style="background:var(--f1)"></i>기능 1 · 주변 추천</span>
+    <span><i style="background:var(--f2)"></i>기능 2 · 영업 정보</span>
+    <span><i style="background:var(--f3)"></i>기능 3 · 버스·막차</span>
+    <span><i style="background:var(--f4)"></i>기능 4 · 날씨 대체 일정</span>
+    <span><i class="aux"></i>보조 메뉴 (기능이 돌아가는 데 필요한 설정)</span>
+    <span><span class="link">→ 버스</span> 다른 메뉴로 이동하는 연결</span>
+  </div>
+</header>
+
+<div class="canvas">
+  <div class="tree">
+    <ul>
+      <li>
+        <div class="node root">
+          <div class="t">🏠 홈</div>
+          <div class="d">앱을 열면 바로 “지금 내 주변에서 갈 만한 곳”이 보이는 첫 화면</div>
+        </div>
+        <ul>
+          <!-- 기능 1 -->
+          <li class="f1">
+            <div class="node menu">
+              <span class="badge">기능 1</span>
+              <div class="t">📍 주변 추천</div>
+              <div class="d">홈 화면의 메인 영역</div>
+            </div>
+            <ul>
+              <li><div class="node"><div class="t">지금 영업 중인 장소</div><div class="d">내 위치에서 가까운 순</div></div></li>
+              <li><div class="node"><div class="t">날씨 맞춤 필터</div><div class="d">실내·야외, 카테고리</div></div></li>
+              <li><div class="node"><div class="t">장소 누르기</div><span class="go">→ 장소 상세</span></div></li>
+            </ul>
+          </li>
+
+          <!-- 기능 2 -->
+          <li class="f2">
+            <div class="node menu">
+              <span class="badge">기능 2</span>
+              <div class="t">🕘 장소 상세</div>
+              <div class="d">추천·대안 코스에서 장소를 누르면 열림</div>
+            </div>
+            <ul>
+              <li><div class="node"><div class="t">영업시간·휴무</div><div class="d">마지막 확인 날짜 표시</div></div></li>
+              <li><div class="node"><div class="t">“오늘 문 닫음” 제보</div><div class="d">버튼 한 번으로 제보</div></div></li>
+              <li><div class="node"><div class="t">여기로 가는 버스</div><span class="go">→ 버스</span></div></li>
+            </ul>
+          </li>
+
+          <!-- 기능 3 -->
+          <li class="f3">
+            <div class="node menu">
+              <span class="badge">기능 3</span>
+              <div class="t">🚌 버스</div>
+              <div class="d">하단 탭</div>
+            </div>
+            <ul>
+              <li><div class="node"><div class="t">가까운 정류장</div><div class="d">실시간 도착 몇 분 전</div></div></li>
+              <li><div class="node"><div class="t">숙소까지 막차</div><div class="d">막차 시간·타는 곳</div></div></li>
+              <li><div class="node"><div class="t">막차 알림 설정</div><div class="d">막차 30분 전 알림</div></div></li>
+            </ul>
+          </li>
+
+          <!-- 기능 4 -->
+          <li class="f4">
+            <div class="node menu">
+              <span class="badge">기능 4</span>
+              <div class="t">🌦 날씨 대체 일정</div>
+              <div class="d">하단 탭 · 날씨 알림으로도 열림</div>
+            </div>
+            <ul>
+              <li><div class="node"><div class="t">비·강풍 알림</div><div class="d">예보가 바뀌면 푸시</div></div></li>
+              <li><div class="node"><div class="t">영향받는 내 일정</div><div class="d">야외 일정 표시</div></div></li>
+              <li><div class="node"><div class="t">근처 대안 코스</div><div class="d">실내 장소 위주</div><span class="go">→ 장소 상세</span></div></li>
+            </ul>
+          </li>
+
+          <!-- 보조 -->
+          <li class="aux">
+            <div class="node menu">
+              <span class="badge">보조</span>
+              <div class="t">👤 내 정보</div>
+              <div class="d">하단 탭</div>
+            </div>
+            <ul>
+              <li><div class="node"><div class="t">숙소 위치</div><div class="d">막차 계산에 사용</div><span class="go">→ 버스</span></div></li>
+              <li><div class="node"><div class="t">내 일정</div><div class="d">대체 일정 계산에 사용</div><span class="go">→ 날씨 대체 일정</span></div></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+<p class="hint">화면이 좁으면 좌우로 밀어서 보세요.</p>
+
+<section class="notes">
+  <div class="note">
+    <h3>📱 하단 탭 4개</h3>
+    <p>홈(주변 추천) · 버스 · 날씨 대체 일정 · 내 정보. 장소 상세는 탭이 아니라 추천이나 대안 코스를 눌렀을 때 열리는 화면입니다.</p>
+  </div>
+  <div class="note">
+    <h3>🧭 페르소나별 첫 동선</h3>
+    <ul>
+      <li><b>정유나</b>(뚜벅이): 홈 → 장소 상세 → 여기로 가는 버스</li>
+      <li><b>김도현</b>(가족): 비 알림 → 날씨 대체 일정 → 근처 대안 코스</li>
+      <li><b>박서진</b>(커플): 홈 → 날씨 맞춤 필터 → 장소 상세</li>
+    </ul>
+  </div>
+  <div class="note">
+    <h3>⏭ 다음 버전에 붙일 자리</h3>
+    <p>‘있으면 좋음’ 기능은 이 구조에 그대로 이어집니다. 주차장 빈자리·식당 대기 시간은 <b>장소 상세</b>에, 아이 동반 필터는 <b>날씨 맞춤 필터</b> 옆에 추가합니다.</p>
+  </div>
+</section>
+
+</body>
+</html>
