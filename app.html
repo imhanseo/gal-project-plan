@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>제주 여행 도우미 · 앱 시제품</title>
+<style>
+  :root {
+    --page: #ece6dc; --surface: #ffffff; --surface2: #f7f4ef; --border: #e6e0d6; --line: #c9c2b6;
+    --text: #1f2326; --sub: #62686e;
+    --f1: #257de0; --f2: #f47230; --f3: #00a383; --aux: #8a9097;
+    --f1-soft: #e3effc; --f2-soft: #fdebe1; --f3-soft: #ddf6f0; --aux-soft: #f1f2f3;
+    --bad: #c0392b; --bad-soft: #fbe6e3;
+    --sea: #d6ebf3; --land: #f4eddb; --land-edge: #d9cba6; --oreum: #e6dcbf;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0c0d0f; --surface: #1b1e21; --surface2: #23272b; --border: #2e3338; --line: #4a5057;
+      --text: #eef0f1; --sub: #a0a7ad;
+      --f1: #4b9bf0; --f2: #f0824a; --f3: #1fbf9c; --aux: #8a9097;
+      --f1-soft: #16263a; --f2-soft: #3a2116; --f3-soft: #12302a; --aux-soft: #25292d;
+      --bad: #ef7a6c; --bad-soft: #3a1d1a;
+      --sea: #13262f; --land: #2a2a22; --land-edge: #4a4632; --oreum: #34332a;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--page); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    word-break: keep-all; line-height: 1.45; display: flex; align-items: center; justify-content: center; gap: 40px; padding: 24px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  /* 옆 설명 (넓은 화면에서만) */
+  .aside { max-width: 330px; font-size: 14px; color: var(--sub); }
+  .aside h1 { color: var(--text); font-size: 22px; margin: 4px 0 8px; letter-spacing: -0.4px; }
+  .aside .eyebrow { font-size: 12.5px; font-weight: 800; color: var(--f2); }
+  .aside ol { padding-left: 18px; } .aside li { margin: 5px 0; }
+  .aside .note { font-size: 12.5px; border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 12px; }
+  .aside a { color: inherit; }
+
+  /* 휴대폰 */
+  .device { width: 390px; height: 800px; max-height: calc(100vh - 48px); background: #111; border-radius: 46px; padding: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.25); flex: 0 0 auto; }
+  .app { position: relative; width: 100%; height: 100%; background: var(--surface2); border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; }
+  .status { display: flex; justify-content: space-between; padding: 12px 24px 4px; font-size: 13px; font-weight: 700; }
+  .view { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 4px 16px 16px; display: none; }
+  .view.on { display: block; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* 아래 탭 */
+  .tabbar { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border-top: 1px solid var(--border); padding: 6px 0 16px; }
+  .tabbar button { background: none; border: 0; padding: 6px 0; font-size: 12px; color: var(--sub); display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .tabbar button .ic { font-size: 21px; line-height: 1.1; }
+  .tabbar button.on { color: var(--f1); font-weight: 800; }
+  .tabbar button.on.bus { color: var(--f3); }
+  .tabbar.hidden { display: none; }
+
+  /* 홈 */
+  .hello { display: flex; align-items: flex-end; justify-content: space-between; margin: 6px 0 10px; }
+  .hello h2 { margin: 0; font-size: 22px; letter-spacing: -0.5px; }
+  .hello .where { font-size: 12.5px; color: var(--sub); }
+  .wx { border: 0; background: var(--f1-soft); border-radius: 14px; padding: 7px 11px; font-size: 13px; font-weight: 700; text-align: right; }
+  .wx small { display: block; font-weight: 500; font-size: 10.5px; color: var(--sub); }
+  .toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+  .chip { border: 1.5px solid var(--border); background: var(--surface); border-radius: 99px; padding: 4px 11px; font-size: 12.5px; font-weight: 700; }
+  .chip.on { border-color: var(--f1); background: var(--f1-soft); color: var(--f1); }
+  .chip.soon { border: 1.5px dashed var(--aux); color: var(--sub); font-weight: 600; background: transparent; }
+  .seg { margin-left: auto; display: inline-flex; background: var(--surface); border: 1.5px solid var(--border); border-radius: 99px; padding: 2px; }
+  .seg button { border: 0; background: none; border-radius: 99px; padding: 3px 10px; font-size: 12.5px; font-weight: 700; color: var(--sub); }
+  .seg button.on { background: var(--text); color: var(--surface); }
+  .rain-note { font-size: 12.5px; background: var(--f1-soft); border-radius: 12px; padding: 7px 10px; margin-bottom: 10px; }
+
+  .card { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 12px 13px; margin-bottom: 9px; display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; }
+  .card:active { transform: scale(.99); }
+  .card .emo { width: 44px; height: 44px; border-radius: 13px; background: var(--surface2); display: grid; place-items: center; font-size: 22px; }
+  .card .nm { font-weight: 800; font-size: 15px; }
+  .card .meta { font-size: 12px; color: var(--sub); }
+  .card .right { text-align: right; font-size: 12px; color: var(--sub); }
+  .card .right b { display: block; color: var(--text); font-size: 14px; }
+  .card.closed { opacity: .55; }
+  .open { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 0 6px; margin-right: 4px; }
+  .open.y { background: var(--f3-soft); color: var(--f3); }
+  .open.n { background: var(--bad-soft); color: var(--bad); }
+  .sect { font-size: 12.5px; font-weight: 800; color: var(--sub); margin: 14px 2px 6px; }
+
+  /* 지도 */
+  .mapwrap { position: relative; border-radius: 20px; overflow: hidden; background: var(--sea); border: 1px solid var(--border); height: 400px; }
+  .mapwrap svg { width: 100%; height: 100%; display: block; }
+  .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 2; }
+  .hall { fill: var(--oreum); }
+  .road { fill: none; stroke: var(--surface); stroke-width: 5; opacity: .85; }
+  .pin { cursor: pointer; transition: transform .2s; transform-box: fill-box; transform-origin: 50% 100%; }
+  .pin.sel { transform: scale(1.25); }
+  .me { fill: var(--f1); stroke: #fff; stroke-width: 3; }
+  .ring { fill: var(--f1); opacity: .3; transform-box: fill-box; transform-origin: center; animation: ring 2.2s ease-out infinite; }
+  @keyframes ring { from { transform: scale(.5); opacity: .5; } to { transform: scale(2.8); opacity: 0; } }
+  .mini { position: absolute; left: 10px; right: 10px; bottom: 10px; display: none; }
+  .mini.on { display: block; animation: up .25s ease; }
+  @keyframes up { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .mini .card { margin: 0; box-shadow: 0 8px 22px rgba(0,0,0,.15); }
+
+  /* 장소 카드 */
+  .back { border: 0; background: none; font-size: 14px; font-weight: 700; padding: 8px 0; color: var(--sub); }
+  .hero { background: var(--surface); border-radius: 22px; padding: 16px; border: 1px solid var(--border); }
+  .hero .emo { font-size: 34px; }
+  .hero h2 { margin: 4px 0 2px; font-size: 22px; letter-spacing: -0.5px; }
+  .hero .meta { font-size: 13px; color: var(--sub); }
+  .oneline { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .box { background: var(--surface2); border-radius: 14px; padding: 9px 11px; }
+  .box small { display: block; font-size: 11.5px; color: var(--sub); font-weight: 600; }
+  .box b { font-size: 15px; }
+  .box.ok b { color: var(--f3); } .box.no b { color: var(--bad); }
+  .verified { margin-top: 10px; font-size: 12.5px; color: var(--sub); display: flex; align-items: center; gap: 6px; }
+  .verified .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--f3); }
+  .verified.old .dot { background: var(--f2); }
+  .block { background: var(--surface); border-radius: 20px; padding: 14px 15px; margin-top: 10px; border: 1px solid var(--border); }
+  .block h3 { margin: 0 0 8px; font-size: 14.5px; }
+  .report { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .report button { border: 1.5px solid var(--f2); background: var(--f2-soft); border-radius: 12px; padding: 9px 6px; font-size: 13px; font-weight: 700; }
+  .report button:disabled { opacity: .5; cursor: default; }
+  .bus-go { width: 100%; border: 0; border-radius: 14px; background: var(--f3); color: #fff; padding: 12px; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+  .bus-go span { font-weight: 600; font-size: 13px; opacity: .95; }
+  .soon-row { display: flex; gap: 8px; margin-top: 10px; }
+  .soon-row div { flex: 1; border: 2px dashed var(--aux); border-radius: 12px; padding: 7px 9px; font-size: 12px; color: var(--sub); background: var(--aux-soft); }
+  .soon-row b { display: block; color: var(--text); font-size: 12.5px; }
+
+  /* 버스 */
+  .busbanner { background: var(--f3); color: #fff; border-radius: 18px; padding: 13px 15px; margin: 6px 0 10px; }
+  .busbanner small { display: block; opacity: .9; font-size: 12px; }
+  .busbanner b { font-size: 20px; letter-spacing: -0.3px; }
+  .busbanner .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; }
+  .toggle { border: 0; border-radius: 99px; padding: 6px 12px; font-size: 12.5px; font-weight: 800; background: rgba(255,255,255,.22); color: #fff; white-space: nowrap; }
+  .toggle.on { background: #fff; color: var(--f3); }
+  .stay { font-size: 12px; opacity: .95; }
+  .stay button { border: 0; background: none; color: #fff; text-decoration: underline; font-size: 12px; padding: 0; }
+  .stop { background: var(--surface); border-radius: 18px; padding: 12px 14px; margin-bottom: 9px; border: 1.5px solid var(--border); }
+  .stop.focus { border-color: var(--f3); box-shadow: 0 0 0 3px var(--f3-soft); }
+  .stop .hd { display: flex; justify-content: space-between; font-size: 13px; color: var(--sub); margin-bottom: 6px; }
+  .stop .hd b { color: var(--text); font-size: 14.5px; }
+  .arr { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-top: 1px solid var(--border); font-size: 13.5px; }
+  .arr:first-of-type { border-top: 0; }
+  .route { display: inline-block; min-width: 42px; text-align: center; font-weight: 800; font-size: 12.5px; background: var(--f3-soft); color: var(--f3); border-radius: 7px; padding: 1px 6px; margin-right: 6px; }
+  .eta { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .eta.soon { color: var(--f2); }
+  .wait { background: var(--f1-soft); border-radius: 16px; padding: 11px 13px; margin-top: 6px; }
+  .wait h3 { margin: 0 0 6px; font-size: 14px; }
+  .wait button { display: flex; justify-content: space-between; width: 100%; border: 0; background: var(--surface); border-radius: 12px; padding: 8px 10px; margin-top: 6px; font-size: 13px; text-align: left; }
+
+  .toast { position: absolute; left: 50%; bottom: 92px; transform: translate(-50%, 20px); background: var(--text); color: var(--surface); padding: 9px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; opacity: 0; transition: all .25s; pointer-events: none; white-space: nowrap; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .alarm { position: absolute; left: 12px; right: 12px; top: 44px; background: var(--surface); border-radius: 18px; padding: 11px 14px; box-shadow: 0 12px 30px rgba(0,0,0,.25); border-left: 5px solid var(--f3); font-size: 13px; transform: translateY(-160px); opacity: 0; visibility: hidden; transition: transform .35s, opacity .35s, visibility .35s; z-index: 5; }
+  .alarm.on { transform: none; opacity: 1; visibility: visible; }
+  .alarm b { display: block; font-size: 14px; }
+
+  @media (max-width: 860px) { .aside { display: none; } }
+  @media (max-width: 440px) {
+    body { padding: 0; }
+    .device { width: 100%; height: 100%; max-height: none; border-radius: 0; padding: 0; box-shadow: none; }
+    .app { border-radius: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<aside class="aside">
+  <div class="eyebrow">PROTOTYPE · 안 A + 지도로 보기</div>
+  <h1>제주 여행 도우미 앱 시제품</h1>
+  <p>메뉴 구조도에서 추천한 구성 그대로, 실제로 눌러 볼 수 있게 만들었습니다. 정유나(뚜벅이 자유여행형)의 하루를 따라 해 보세요.</p>
+  <ol>
+    <li>홈에서 <b>☀️ 날씨</b>를 눌러 비로 바꿔 보기 → 실내 장소가 위로</li>
+    <li><b>지도로 보기</b>로 바꿔 핀 눌러 보기</li>
+    <li>장소 카드에서 <b>“오늘 문 닫음” 제보</b> → 목록에 바로 반영</li>
+    <li><b>버스로 가기</b> → 정류장 도착 시간 · <b>막차 알림</b> 켜기</li>
+  </ol>
+  <p class="note">장소·버스 정보는 모두 <b>예시 데이터</b>이며 실제 영업 정보가 아닙니다. 점선 칸(혼잡도·주차장·동행 필터)은 ‘있으면 좋음’ 기능으로 아직 동작하지 않습니다.<br>
+  근거: <a href="flow.html">메뉴 구조도</a> · <a href="docs/기능목록.md">기능목록</a> · <a href="docs/페르소나.md">페르소나</a></p>
+</aside>
+
+<div class="device"><div class="app" id="app">
+  <div class="status"><span id="clock">9:41</span><span>📶 🔋</span></div>
+  <div class="alarm" id="alarm"><b>🔔 막차 알림</b><span id="alarmText"></span></div>
+
+  <!-- 홈 -->
+  <section class="view on" id="v-home">
+    <div class="hello">
+      <div><div class="where">📍 함덕 근처 · 내 위치</div><h2>지금 갈 만한 곳</h2></div>
+      <button class="wx" id="wxBtn" type="button">☀️ 맑음<small>눌러서 바꾸기</small></button>
+    </div>
+    <div class="toolbar">
+      <button class="chip on" id="openOnly" type="button">지금 영업 중만</button>
+      <span class="chip soon" title="있으면 좋음 · 준비 중">동행 필터</span>
+      <span class="chip soon" title="있으면 좋음 · 준비 중">덜 붐비는 순</span>
+      <div class="seg"><button class="on" id="segList" type="button">목록</button><button id="segMap" type="button">지도로 보기</button></div>
+    </div>
+    <div class="rain-note" id="rainNote" hidden>☔ 오후에 비 소식이 있어요. <b>실내 장소</b>를 먼저 보여 드려요.</div>
+    <div id="list"></div>
+    <div id="map" hidden>
+      <div class="mapwrap">
+        <svg viewBox="0 0 360 470" preserveAspectRatio="xMidYMid slice" id="mapSvg">
+          <rect width="360" height="470" fill="var(--sea)"/>
+          <path class="land" d="M-20,140 C40,120 120,128 190,150 C260,172 330,160 380,150 L380,520 L-20,520 Z"/>
+          <ellipse class="hall" cx="230" cy="380" rx="90" ry="50"/>
+          <path class="road" d="M-10,190 C80,170 170,195 250,205 C300,212 340,200 380,190"/>
+          <path class="road" d="M150,200 C160,260 175,320 200,470"/>
+          <text x="60" y="110" font-size="12" fill="var(--sub)" font-weight="700">함덕 바다</text>
+          <g id="pins"></g>
+          <circle class="ring" cx="170" cy="230" r="14"/><circle class="me" cx="170" cy="230" r="8"/>
+        </svg>
+        <div class="mini" id="mini"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 장소 카드 -->
+  <section class="view" id="v-place"></section>
+
+  <!-- 버스 -->
+  <section class="view" id="v-bus">
+    <div class="hello"><div><div class="where">🚏 내 주변 정류장</div><h2>버스</h2></div></div>
+    <div class="busbanner">
+      <small>숙소로 가는 막차</small>
+      <b id="lastBus">201번 21:40</b>
+      <div class="row">
+        <span class="stay">🏠 <span id="stayName">함덕 게스트하우스</span> · <button id="stayBtn" type="button">숙소 바꾸기</button></span>
+        <button class="toggle" id="alarmBtn" type="button">🔔 막차 30분 전 알림</button>
+      </div>
+    </div>
+    <div id="stops"></div>
+    <div class="wait" id="waitBox"></div>
+  </section>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="on" id="t-home" type="button"><span class="ic">🧭</span>지금 여기</button>
+    <button class="bus" id="t-bus" type="button"><span class="ic">🚌</span>버스</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+</div></div>
+
+<script>
+// ── 예시 데이터 (실제 영업 정보 아님) ──
+const PLACES = [
+  { id: 'cafe', emo: '☕', name: '함덕 바닷가 카페', cat: '카페', indoor: true, walk: 6, open: true, hours: '10:00–21:00', price: '음료 6천 원~', days: 3, stop: 'hd', x: 120, y: 165 },
+  { id: 'gukbap', emo: '🍲', name: '골목 고기국수', cat: '식당 · 혼밥 가능', indoor: true, walk: 9, open: true, hours: '09:00–15:00', price: '국수 9천 원', days: 1, stop: 'hd', x: 205, y: 250 },
+  { id: 'beach', emo: '🏖️', name: '함덕해수욕장 산책로', cat: '바다 · 야외', indoor: false, walk: 4, open: true, hours: '항상 열림', price: '무료', days: 12, stop: 'hd', x: 70, y: 150 },
+  { id: 'oreum', emo: '⛰️', name: '서우봉 둘레길', cat: '오름 · 야외', indoor: false, walk: 18, open: true, hours: '일출–일몰', price: '무료', days: 6, stop: 'sw', x: 300, y: 175 },
+  { id: 'book', emo: '📚', name: '바람 책방', cat: '독립서점 · 실내', indoor: true, walk: 14, open: true, hours: '11:00–19:00', price: '책 1만 원대', days: 2, stop: 'sw', x: 255, y: 215 },
+  { id: 'museum', emo: '🎨', name: '돌담 미술관', cat: '전시 · 실내', indoor: true, walk: 22, open: false, hours: '월요일 휴무', price: '입장 5천 원', days: 0, stop: 'jo', x: 160, y: 330 },
+  { id: 'bakery', emo: '🥐', name: '귤빵 베이커리', cat: '빵집', indoor: true, walk: 11, open: false, hours: '재료 소진 시 마감', price: '귤빵 3천 원', days: 5, stop: 'jo', x: 95, y: 270 },
+];
+const STOPS = {
+  hd: { name: '함덕해수욕장 정류장', walk: 3, buses: [['201', 4], ['101', 11], ['260', 23]] },
+  sw: { name: '서우봉 입구 정류장', walk: 8, buses: [['201', 9], ['711-1', 17]] },
+  jo: { name: '조천 마을 정류장', walk: 10, buses: [['101', 6], ['260', 31]] },
+};
+const LAST_BUS = { route: '201', h: 21, m: 40 };
+
+// ── 상태 ──
+const S = { rain: false, openOnly: true, mode: 'list', tab: 'home', place: null, focusStop: null, alarm: false, sel: null, start: Date.now() };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1800); }
+function verifiedText(p) { return p.reported ? '방금 내가 제보함' : p.days === 0 ? '오늘 방문자가 확인' : `${p.days}일 전 방문자가 확인`; }
+function sorted() {
+  let list = PLACES.slice();
+  list.sort((a, b) => (S.rain ? (b.indoor - a.indoor) : 0) || a.walk - b.walk);
+  return list;
+}
+function cardHTML(p) {
+  const ok = p.open;
+  return `<button class="card${ok ? '' : ' closed'}" data-id="${p.id}" type="button">
+    <span class="emo">${p.emo}</span>
+    <span><span class="nm">${esc(p.name)}</span><br><span class="meta"><span class="open ${ok ? 'y' : 'n'}">${ok ? '영업 중' : '문 닫음'}</span>${esc(p.cat)}</span></span>
+    <span class="right"><b>${p.walk}분</b>걸어서</span></button>`;
+}
+function renderHome() {
+  $('wxBtn').innerHTML = S.rain ? '🌧️ 비<small>눌러서 바꾸기</small>' : '☀️ 맑음<small>눌러서 바꾸기</small>';
+  $('rainNote').hidden = !S.rain;
+  $('openOnly').classList.toggle('on', S.openOnly);
+  $('segList').classList.toggle('on', S.mode === 'list');
+  $('segMap').classList.toggle('on', S.mode === 'map');
+  $('list').hidden = S.mode !== 'list';
+  $('map').hidden = S.mode !== 'map';
+  const all = sorted();
+  const open = all.filter(p => p.open), closed = all.filter(p => !p.open);
+  let html = open.map(cardHTML).join('');
+  if (!S.openOnly && closed.length) html += `<div class="sect">지금은 문 닫은 곳</div>` + closed.map(cardHTML).join('');
+  if (S.openOnly && closed.length) html += `<div class="sect" style="text-align:center;font-weight:600">문 닫은 곳 ${closed.length}곳은 숨겼어요</div>`;
+  $('list').innerHTML = html;
+  // 지도 핀
+  $('pins').innerHTML = all.filter(p => p.open || !S.openOnly).map(p => {
+    const c = p.open ? 'var(--f2)' : 'var(--aux)';
+    return `<g class="pin${S.sel === p.id ? ' sel' : ''}" data-id="${p.id}">
+      <path d="M${p.x} ${p.y - 30} c-11 0 -18 8 -18 18 c0 13 18 30 18 30 s18 -17 18 -30 c0 -10 -7 -18 -18 -18z" fill="${c}" stroke="#fff" stroke-width="2"/>
+      <text x="${p.x}" y="${p.y - 7}" font-size="14" text-anchor="middle">${p.open ? p.emo : '✕'}</text></g>`;
+  }).join('');
+  const sel = PLACES.find(p => p.id === S.sel);
+  $('mini').classList.toggle('on', !!sel);
+  $('mini').innerHTML = sel ? cardHTML(sel) : '';
+}
+
+function renderPlace() {
+  const p = PLACES.find(x => x.id === S.place); if (!p) return;
+  const st = STOPS[p.stop]; const next = st.buses[0];
+  $('v-place').innerHTML = `
+    <button class="back" id="backBtn" type="button">‹ 지금 여기</button>
+    <div class="hero">
+      <div class="emo">${p.emo}</div>
+      <h2>${esc(p.name)}</h2>
+      <div class="meta">${esc(p.cat)} · 걸어서 ${p.walk}분${p.indoor ? ' · 실내' : ' · 야외'}</div>
+      <div class="oneline">
+        <div class="box ${p.open ? 'ok' : 'no'}"><small>지금</small><b>${p.open ? '영업 중' : '문 닫음'}</b><br><small>${esc(p.hours)}</small></div>
+        <div class="box"><small>대표 가격</small><b>${esc(p.price)}</b></div>
+      </div>
+      <div class="verified ${p.days > 7 && !p.reported ? 'old' : ''}"><span class="dot"></span>마지막 확인: <b>${verifiedText(p)}</b></div>
+    </div>
+    <div class="block">
+      <h3>📣 현장이 다른가요? 바로 알려 주세요</h3>
+      <div class="report">
+        <button id="rpClosed" type="button" ${p.open ? '' : 'disabled'}>🚫 오늘 문 닫음</button>
+        <button id="rpHours" type="button">🕒 영업시간 다름</button>
+      </div>
+    </div>
+    <div class="block">
+      <h3>🚌 버스로 가기</h3>
+      <button class="bus-go" id="goBus" type="button">${esc(st.name)} <span>${next[0]}번 도착 <span class="eta" data-min="${next[1]}">${etaText(next[1])}</span></span></button>
+      <div class="soon-row">
+        <div><b>예상 대기 시간</b>있으면 좋음 · 준비 중</div>
+        <div><b>주차장 빈자리</b>있으면 좋음 · 준비 중</div>
+      </div>
+    </div>`;
+  $('backBtn').onclick = () => go('home');
+  $('goBus').onclick = () => { S.focusStop = p.stop; go('bus'); };
+  $('rpClosed').onclick = () => { p.open = false; p.reported = true; p.days = 0; toast('고마워요! 다른 여행자에게 바로 보여요'); renderPlace(); renderHome(); };
+  $('rpHours').onclick = () => { p.reported = true; p.days = 0; toast('제보 고마워요! 확인 후 고칠게요'); renderPlace(); };
+}
+
+function elapsedMin() { return (Date.now() - S.start) / 60000; }
+function etaText(min) { const left = Math.max(0, min - elapsedMin()); return left < 1 ? '곧 도착' : `${Math.ceil(left)}분`; }
+function renderBus() {
+  const ids = Object.keys(STOPS).sort((a, b) => (b === S.focusStop) - (a === S.focusStop) || STOPS[a].walk - STOPS[b].walk);
+  $('stops').innerHTML = ids.map(id => {
+    const st = STOPS[id];
+    return `<div class="stop${id === S.focusStop ? ' focus' : ''}"><div class="hd"><b>${esc(st.name)}</b><span>걸어서 ${st.walk}분</span></div>` +
+      st.buses.map(([r, m]) => `<div class="arr"><span><span class="route">${r}</span>${r === LAST_BUS.route ? '숙소 방향' : '시내 방향'}</span><span class="eta" data-min="${m}">${etaText(m)}</span></div>`).join('') + '</div>';
+  }).join('');
+  const first = STOPS[ids[0]]; const wait = first.buses[0][1];
+  const near = PLACES.filter(p => p.open && p.stop === ids[0] && p.walk * 2 + 1 <= wait).slice(0, 2);
+  $('waitBox').innerHTML = `<h3>⏳ 버스 오기까지 ${wait}분 · 근처에서 잠깐</h3>` +
+    (near.length ? near.map(p => `<button data-id="${p.id}" type="button"><span>${p.emo} ${esc(p.name)}</span><span>걸어서 ${p.walk}분</span></button>`).join('') : '<div style="font-size:12.5px">버스가 곧 와요. 다녀올 만한 곳이 없으니 정류장에서 기다리세요.</div>');
+  $('alarmBtn').classList.toggle('on', S.alarm);
+  $('alarmBtn').textContent = S.alarm ? '🔔 알림 켜짐' : '🔔 막차 30분 전 알림';
+  updateLastBus();
+}
+function updateLastBus() {
+  const now = new Date(); const last = new Date(now); last.setHours(LAST_BUS.h, LAST_BUS.m, 0, 0);
+  const diff = Math.round((last - now) / 60000);
+  const left = diff > 0 ? ` · ${Math.floor(diff / 60) ? Math.floor(diff / 60) + '시간 ' : ''}${diff % 60}분 남음` : ' · 오늘 막차 끝';
+  $('lastBus').textContent = `${LAST_BUS.route}번 ${LAST_BUS.h}:${String(LAST_BUS.m).padStart(2, '0')}${left}`;
+  $('alarmText').textContent = `숙소 가는 ${LAST_BUS.route}번 막차가 ${LAST_BUS.h}:${String(LAST_BUS.m).padStart(2, '0')}에 떠나요. 지금 정류장으로 출발하세요.`;
+}
+
+function go(tab) {
+  S.tab = tab;
+  ['home', 'place', 'bus'].forEach(t => $('v-' + t).classList.toggle('on', t === tab));
+  $('t-home').classList.toggle('on', tab === 'home');
+  $('t-bus').classList.toggle('on', tab === 'bus');
+  $('tabbar').classList.toggle('hidden', tab === 'place');
+  if (tab === 'place') renderPlace();
+  if (tab === 'bus') renderBus();
+  if (tab === 'home') { S.focusStop = null; renderHome(); }
+  document.querySelector('.view.on').scrollTop = 0;
+}
+function openPlace(id) { S.place = id; go('place'); }
+
+// ── 이벤트 ──
+$('wxBtn').onclick = () => { S.rain = !S.rain; renderHome(); toast(S.rain ? '비 오는 날 모드: 실내 먼저' : '맑은 날 모드: 가까운 순'); };
+$('openOnly').onclick = () => { S.openOnly = !S.openOnly; renderHome(); };
+$('segList').onclick = () => { S.mode = 'list'; renderHome(); };
+$('segMap').onclick = () => { S.mode = 'map'; S.sel = null; renderHome(); };
+$('list').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openPlace(b.dataset.id); };
+$('pins').addEventListener('click', e => { const g = e.target.closest('[data-id]'); if (g) { S.sel = g.dataset.id; renderHome(); } });
+$('mini').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openPlace(b.dataset.id); };
+$('waitBox').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openPlace(b.dataset.id); };
+$('t-home').onclick = () => go('home');
+$('t-bus').onclick = () => go('bus');
+$('alarmBtn').onclick = () => {
+  S.alarm = !S.alarm; renderBus();
+  if (S.alarm) { toast('막차 30분 전에 알려 드릴게요'); setTimeout(() => { if (S.alarm) { $('alarm').classList.add('on'); setTimeout(() => $('alarm').classList.remove('on'), 4500); } }, 2200); }
+};
+$('alarm').onclick = () => $('alarm').classList.remove('on');
+$('stayBtn').onclick = () => {
+  const n = prompt('숙소 이름을 입력하세요 (예시: 함덕 게스트하우스)', $('stayName').textContent);
+  if (n && n.trim()) { $('stayName').textContent = n.trim().slice(0, 20); toast('숙소를 저장했어요. 막차를 다시 계산했어요'); }
+};
+
+// 시계 · 도착 시간 갱신
+function tick() {
+  const d = new Date(); $('clock').textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
+  document.querySelectorAll('.eta[data-min]').forEach(el => el.textContent = etaText(+el.dataset.min));
+  if (S.tab === 'bus') updateLastBus();
+}
+setInterval(tick, 5000); tick();
+renderHome();
+</script>
+</body>
+</html>
