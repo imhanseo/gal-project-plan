@@ -151,6 +151,38 @@
   .card .nm { font-weight: 800; font-size: 15.5px; }
   .card .meta { font-size: 12px; color: var(--sub); }
   .card .r { text-align: right; font-size: 11.5px; color: var(--sub); }
+  .ph { margin: 0 0 6px; border-radius: 18px; overflow: hidden; background: var(--surface2); }
+  .ph img, .ph svg { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .ph figcaption { font-size: 10.5px; color: var(--sub); text-align: right; padding: 3px 8px 4px; background: var(--surface); }
+  .ph-default { aspect-ratio: 3 / 2; }
+  .rcard { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.05); cursor: pointer; }
+  .rcard:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .rcard .ph { margin: 0; border-radius: 0; }
+  .rimg { position: relative; }
+  .rank { position: absolute; top: 10px; left: 10px; background: var(--tang); color: #fff; border-radius: 99px; padding: 2px 11px; font-weight: 800; font-size: 12.5px; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+  .rbody { padding: 10px 12px 12px; }
+  .rname { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+  .rchips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .chip { font-size: 12px; font-weight: 700; background: var(--surface2); color: var(--text); border-radius: 99px; padding: 2px 10px; }
+  .chip.lv.easy { background: var(--bus-soft); color: var(--text); }
+  .chip.lv.mid { background: var(--tang-soft); color: var(--text); }
+  .chip.lv.hard { background: var(--warn-soft); color: var(--text); }
+  .chip.w { background: var(--warn-soft); color: var(--warn); }
+  .rreason { margin: 0; font-size: 13.5px; font-weight: 600; background: var(--tang-soft); border-radius: 4px 14px 14px 14px; padding: 7px 11px; }
+  .rcourse { margin: 8px 0 0; font-size: 13px; color: var(--sub); border-left: 3px solid var(--teal); padding: 2px 0 2px 10px; }
+  .loadwrap { position: relative; min-height: 420px; text-align: center; padding: 70px 20px 90px; display: flex; flex-direction: column; align-items: center; gap: 8px; overflow: hidden; }
+  .loadwrap h2 { margin: 8px 0 0; font-size: 19px; }
+  .loadwrap p { margin: 0; font-size: 13.5px; color: var(--sub); }
+  .load-gyul { animation: gyulHop 1s ease-in-out infinite; }
+  .dots { margin-top: 6px; } .dots i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); margin: 0 3px; animation: dotBlink 1.2s ease-in-out infinite; }
+  .dots i:nth-child(2) { animation-delay: .2s; } .dots i:nth-child(3) { animation-delay: .4s; }
+  .load-hill { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 90px; }
+  @keyframes gyulHop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes dotBlink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .load-gyul, .dots i { animation: none; } .dots i { opacity: .6; } }
+  .empty { text-align: center; background: var(--surface); border: 1.5px dashed var(--line); border-radius: 18px; padding: 18px 14px; margin: 10px 0; }
+  .empty p { font-size: 14px; margin: 8px 0 0; }
+  .empty .tips { list-style: none; padding: 0; margin: 12px 0 0; text-align: left; font-size: 13.5px; display: grid; gap: 6px; }
   .card .r b { display: block; font-size: 18px; color: var(--text); line-height: 1.15; }
   .card.dim { opacity: .55; }
   .st { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 0 6px; margin-right: 4px; }
@@ -372,6 +404,7 @@
     {
       "id": 1,
       "name": "다랑쉬오름",
+      "image": "images/darangswi-oreum.png",
       "nickname": "오름의 여왕",
       "region": "동",
       "location": "제주시 구좌읍 세화리",
@@ -396,6 +429,7 @@
     {
       "id": 2,
       "name": "용눈이오름",
+      "image": "images/yongnuni-oreum.png",
       "nickname": null,
       "region": "동",
       "location": "제주시 구좌읍 종달리",
@@ -426,6 +460,7 @@
     {
       "id": 3,
       "name": "새별오름",
+      "image": "images/saebyeol-oreum.png",
       "nickname": null,
       "region": "서",
       "location": "제주시 애월읍 봉성리",
@@ -450,6 +485,7 @@
     {
       "id": 4,
       "name": "아부오름",
+      "image": "images/abu-oreum.png",
       "nickname": null,
       "region": "동",
       "location": "제주시 구좌읍 송당리",
@@ -591,6 +627,7 @@
     {
       "id": 13,
       "name": "사라봉",
+      "image": "images/sarabong.png",
       "region": "북",
       "location": "제주시 건입동",
       "climbMinutes": 15,
@@ -604,6 +641,7 @@
     {
       "id": 14,
       "name": "별도봉",
+      "image": "images/byeoldobong.png",
       "region": "북",
       "location": "제주시 화북동",
       "climbMinutes": 15,
@@ -617,6 +655,7 @@
     {
       "id": 15,
       "name": "도두봉",
+      "image": "images/dodubong.png",
       "region": "북",
       "location": "제주시 도두동",
       "climbMinutes": 10,
@@ -630,6 +669,7 @@
     {
       "id": 16,
       "name": "금오름",
+      "image": "images/geum-oreum.png",
       "region": "서",
       "location": "제주시 한림읍 금악리",
       "climbMinutes": 20,
@@ -1047,7 +1087,7 @@ const VIEW_RE = { sea: /바다|섬|해변|해안|제주항|등대/, glow: /노�
 const LABEL = { light: '가볍게', mid: '적당히', long: '오래 걸어도', '1h': '1시간 안쪽', '3h': '2~3시간', half: '반나절 이상', sea: '바다 전망', glow: '노을·일출', grass: '억새·초원', forest: '숲길' };
 const lab = v => LABEL[v] || v;
 
-function startPrefs() { S.ai = { state: 'idle', recs: [], msg: '' }; S.pf = { i: 0, a: { ...(S.prefs || {}) }, seen: {} }; go('prefs'); }
+function startPrefs() { S.page = 0; S.note = ""; S.ai = { state: "idle", recs: [], msg: "" }; S.pf = { i: 0, a: { ...(S.prefs || {}) }, seen: {} }; go('prefs'); }
 function renderPrefs() {
   if (!S.pf) S.pf = { i: 0, a: { ...(S.prefs || {}) }, seen: {} };
   const { i, a } = S.pf, q = Q[i], last = i === Q.length - 1;
@@ -1069,7 +1109,7 @@ $('pfOpts').onclick = e => {
 };
 $('pfNext').onclick = () => {
   if (S.pf.i < Q.length - 1) { S.pf.i++; renderPrefs(); return; }
-  S.prefs = { ...S.pf.a }; S.ai = { state: "idle", recs: [], msg: "" }; save(); go("result");
+  S.prefs = { ...S.pf.a }; S.ai = { state: "idle", recs: [], msg: "" }; S.page = 0; S.note = ""; save(); go("result"); showResultLoading(900);
 };
 $('pfBack').onclick = () => { if (S.pf.i === 0) go('home'); else { S.pf.i--; renderPrefs(); } };
 
@@ -1087,7 +1127,7 @@ function scoreTime(p, c) { // 시간: 올라갔다 내려오고 둘러보는 시
   if (p.time === '3h') return need <= 150 ? 3 : 1;
   return c >= 25 ? 3 : c >= 15 ? 2 : 1; // half: 반나절이면 걸을 만한 코스일수록
 }
-function recommend() {
+function rankAll() { // 점수 높은 순으로 전부(자르지 않음)
   const p = S.prefs; if (!p) return [];
   return S.list.map(o => {
     const c = o.climbMinutes || 30, tags = (o.moodTags || []).join(' ');
@@ -1109,7 +1149,7 @@ function recommend() {
     if (S.rain) bits.push(o.rainyDay?.ok ? '비 와도 갈 수 있어요' : '');
     const line = (bits.filter(Boolean).join(' · ') || '딱 맞는 점은 적지만 가까워서 골랐어요') + (miss.length ? ` — 다만 ${miss[0]}` : '');
     return { o, score, line, parts: { who: sWho, walk: sWalk, time: sTime, view: sView, rain: sRain } };
-  }).sort((a, b) => b.score - a.score || a.o.dist - b.o.dist).slice(0, 3);
+  }).sort((a, b) => b.score - a.score || a.o.dist - b.o.dist);
 }
 // ───────── AI 추천 자리 (설정은 config.js, 고정 지시는 prompts/system-prompt.md, 구조는 docs/AI연결구조.md) ─────────
 const AI_CFG = Object.assign({ aiMode: 'off', endpoint: '', timeoutMs: 15000, model: '' }, window.JIGEUM_CONFIG || {});
@@ -1148,6 +1188,15 @@ function parseAiAnswer(raw) {
   });
   return { recs, note: typeof a.note === 'string' ? a.note.trim() : '' };
 }
+// 조건에 맞는 오름 = 점수 MIN_SCORE 이상. 3곳씩 보여 주고 '다시 추천 받기'를 누르면 다음 3곳 (끝까지 가면 처음부터)
+const MIN_SCORE = 6;
+function qualified() { return rankAll().filter(x => x.score >= MIN_SCORE && (!S.rain || (x.o.rainyDay && x.o.rainyDay.ok))); }
+function recommend() {
+  const q = qualified(); if (!q.length) return [];
+  const start = q.length > 3 ? ((S.page || 0) * 3) % q.length : 0;
+  const pick = q.slice(start, start + 3);
+  return pick.length < 3 && q.length > 3 ? pick.concat(q.slice(0, 3 - pick.length)) : pick;
+}
 // ③ 보내기: off → 안 보냄 / mock → 가짜 답 / proxy → 내 서버
 async function askAi() {
   const req = buildAiRequest();
@@ -1176,37 +1225,127 @@ async function getAiRecs() {
   if (S.screen === 'result') renderResult();
 }
 
-function ruleCardsHTML(list) {
-  return list.map(({ o, score, line }, k) => `${cardHTML(o)}<div class="why"><span style="background:var(--tang);color:#fff">${k + 1}순위 · ${score}점</span></div><div class="reason">🍊 ${esc(line)}${(o.needsCheck || []).length ? ' <span class="w">⚠ 확인 필요 있음</span>' : ''}</div>`).join('');
+// ───────── 오름 그림 (images/ 에 있으면 보여 주고, 없으면 콘셉트 색 기본 그림) ─────────
+const DEFAULT_ART = `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+  <rect width="300" height="200" fill="#1F7A8C"/><rect y="70" width="300" height="130" fill="#8CC7D1" opacity=".5"/>
+  <circle cx="226" cy="58" r="20" fill="#F47230"/>
+  <g fill="#FBF7F1"><ellipse cx="70" cy="52" rx="34" ry="10"/><ellipse cx="94" cy="44" rx="22" ry="9"/><ellipse cx="170" cy="86" rx="28" ry="8"/></g>
+  <path d="M0 150 Q70 96 140 140 T300 128 V200 H0Z" fill="#00A383"/>
+  <path d="M0 176 Q90 130 190 168 T300 158 V200 H0Z" fill="#007A62"/>
+</svg>`;
+function photoHTML(o) {
+  if (o.image) return `<figure class="ph" data-name="${esc(o.name)}"><img src="${esc(o.image)}" alt="${esc(o.name)} 일러스트" loading="lazy"><figcaption>AI로 만든 이미지</figcaption></figure>`;
+  return `<figure class="ph ph-default" role="img" aria-label="${esc(o.name)} 기본 그림">${DEFAULT_ART}</figure>`;
 }
-function aiCardsHTML(recs) {
-  return recs.map(({ o, reason, course }, k) => `${cardHTML(o)}<div class="why"><span style="background:var(--teal);color:#fff">🤖 AI ${k + 1}순위</span></div><div class="reason">🍊 ${esc(reason)}${(o.needsCheck || []).length ? ' <span class="w">⚠ 확인 필요 있음</span>' : ''}</div><div class="course"><b>코스</b> ${esc(course)}</div>`).join('');
+// 그림 파일이 없거나 못 불러오면 기본 그림으로 바꿈
+function fixPhotos(root) {
+  root.querySelectorAll('.ph img').forEach(im => { im.onerror = () => { const f = im.closest('.ph'); f.className = 'ph ph-default'; f.setAttribute('role', 'img'); f.setAttribute('aria-label', (f.dataset.name || '') + ' 기본 그림'); f.innerHTML = DEFAULT_ART; }; });
 }
+
+// ───────── 결과 복사하기 (카톡에 붙여 넣기 좋은 글) ─────────
+const SHARE_URL = 'https://imhanseo.github.io/gal-project-plan/';
+function oneLine(s) { s = String(s || '').replace(/🍊/g, '').trim(); const m = s.match(/^.*?[.!?](?=\s|$)/); return (m ? m[0] : s).trim(); }
+// 규칙 추천의 이유는 길어서, 시간 말은 빼고(아래 줄에 따로 나옴) 동행·풍경 두 가지만 씀
+function shortLine(l) { const p = String(l).split(' · '); const keep = p.filter(x => /가기 좋아요|풍경/.test(x)); return (keep.length ? keep : p).slice(0, 2).join(' · '); }
+function shareText() {
+  const who = { 혼자: '혼자 걷기 좋은', 커플: '둘이 걷기 좋은', 가족: '가족과 걷기 좋은', 친구: '친구와 걷기 좋은' }[S.prefs && S.prefs.who] || '';
+  const items = S.ai.state === 'done'
+    ? S.ai.recs.map(r => ({ name: r.o.name, why: oneLine(r.reason), min: r.o.climbMinutes }))
+    : recommend().map(r => ({ name: r.o.name, why: shortLine(r.line), min: r.o.climbMinutes }));
+  const rows = items.map((r, i) => `${i + 1}. ${r.name}\n${r.why}\n오르는 시간 ${r.min}분`);
+  return [`${who} 오늘의 오름 3곳`.trim(), '', rows.join('\n\n'), '', `🍊 지금제주 ${SHARE_URL}`].join('\n');
+}
+async function copyResult(btn) {
+  const t = shareText(); let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove();
+  }
+  btn.textContent = ok ? '✓ 복사했어요' : '복사하지 못했어요';
+  setTimeout(() => { btn.textContent = '📋 결과 복사하기'; }, 2500);
+}
+// ───────── 추천 결과 화면: 로딩 · 결과 카드 · 조건에 맞는 오름 없음 ─────────
+const LV_CLASS = { 쉬움: 'easy', 보통: 'mid', 어려움: 'hard' };
+function rankOf(o) { return qualified().findIndex(x => x.o === o) + 1; }
+// 결과 카드: 이미지 · 오름 이름 · 추천 이유 · 오르는 시간 · 난이도
+function resultCardHTML(o, rank, reason, extra) {
+  const lv = o.difficulty || '보통';
+  return `<article class="rcard" data-i="${o.idx}" tabindex="0" role="link" aria-label="${esc(o.name)} 자세히 보기">
+    <div class="rimg">${photoHTML(o)}<span class="rank">${rank}순위</span></div>
+    <div class="rbody">
+      <h3 class="rname">${esc(o.name)}</h3>
+      <div class="rchips"><span class="chip">⏱ 오르는 데 ${o.climbMinutes || o.walk}분</span><span class="chip lv ${LV_CLASS[lv] || 'mid'}">난이도 ${esc(lv)}</span>${(o.needsCheck || []).length ? '<span class="chip w">⚠ 확인 필요 있음</span>' : ''}</div>
+      <p class="rreason">🍊 ${esc(reason)}</p>${extra || ''}
+    </div></article>`;
+}
+// 규칙 추천의 이유에서 '오르는 데 N분' 말은 뺌 (시간은 카드 칩에 따로 나옴)
+function cardReason(line) { const p = String(line).split(' · ').filter(x => !/^(오르는 데 |\d+분은 걸어야)/.test(x.trim())); return (p.length ? p : [line]).slice(0, 3).join(' · '); }
+function ruleCardsHTML(list) { return list.map(({ o, line }) => resultCardHTML(o, rankOf(o), cardReason(line))).join(''); }
+function aiCardsHTML(recs) { return recs.map(({ o, reason, course }, k) => resultCardHTML(o, k + 1, reason, `<p class="rcourse"><b>코스</b> ${esc(course)}</p>`)).join(''); }
 function aiBoxHTML() {
   const m = AI_CFG.aiMode, st = S.ai.state;
   if (m === 'off') return `<div class="ai-box off"><b>🤖 AI 추천 · 연결 안 함</b>지금은 점수 규칙으로 골랐어요. AI를 연결하면 여기서 추천을 받을 수 있어요.</div>`;
-  if (st === 'loading') return `<div class="ai-box"><b>🤖 AI가 고르는 중이에요…</b>잠깐만 기다려 주세요.</div>`;
   if (st === 'fail') return `<div class="ai-box warn"><b>🤖 AI가 답하지 못해 규칙 추천을 보여 드려요</b>${esc(S.ai.msg)}<div class="row"><button class="btn ghost" type="button" id="aiBtn">다시 시도</button></div></div>`;
   if (st === 'done') return `<div class="ai-box"><b>🤖 AI 추천이에요${m === 'mock' ? ' (시험용)' : ''}</b>${esc(S.ai.msg || '고른 답에 맞춰 AI가 골랐어요.')}<div class="row"><button class="btn ghost" type="button" id="aiBack">점수 규칙 추천으로 보기</button></div></div>`;
   return `<div class="ai-box"><b>🤖 AI에게도 물어볼까요?</b>같은 취향으로 AI가 3곳과 코스를 골라 줘요. 안 되면 규칙 추천을 보여 드려요.<div class="row"><button class="btn primary" type="button" id="aiBtn">AI 추천 받기</button></div></div>`;
 }
+// 로딩 화면: 귤이가 통통 뛰며 고르는 중
+function loadingHTML(sub) {
+  return `<div class="loadwrap" role="status" aria-live="polite">
+    <div class="load-gyul">${gyulSvg(88)}</div>
+    <h2>귤이가 오름을 고르는 중이에요</h2><p>${esc(sub)}</p>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <svg class="load-hill" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q70 6 140 34 T300 26 V70 H0Z" fill="#8CC7D1"/><path d="M0 52 Q90 22 190 48 T300 42 V70 H0Z" fill="#00A383"/></svg>
+  </div>`;
+}
+// 조건에 맞는 오름이 없을 때
+function emptyHTML(sum) {
+  return `<div class="top"><div><div class="where">🍊 내 취향 · ${esc(sum)}</div><h2>딱 맞는 오름을 못 찾았어요</h2></div></div>
+    <div class="empty">${gyulSvg(64)}
+      <p><b>지금 조건으로 추천할 오름이 없어요.</b><br>${S.rain ? '비 오는 날에는 ‘비 오는 날 가능’인 오름만 추천하는데, 그중에 고른 답과 맞는 곳이 없었어요.' : '고른 답과 충분히 맞는 곳을 찾지 못했어요.'}</p>
+      <ul class="tips"><li>🚶 걷는 시간을 조금 늘려 보세요</li><li>🌅 풍경을 다른 것으로 바꿔 보세요</li><li>${S.rain ? '☀️ 비가 그친 뒤에 다시 골라 보세요' : '👫 동행을 바꿔서 골라 볼 수도 있어요'}</li></ul>
+    </div>
+    <div class="stack"><button class="btn primary" type="button" id="rePrefs">취향 바꾸기</button>${S.rain ? '<button class="btn accent" type="button" id="wxClear">맑은 날 기준으로 보기</button>' : ''}<button class="btn ghost" type="button" id="resHome">지금 갈 곳 전체 보기</button></div>`;
+}
+function showResultLoading(ms) { S.resultLoading = true; renderResult(); setTimeout(() => { S.resultLoading = false; if (S.screen === 'result') renderResult(); }, ms); }
 function renderResult() {
   if (!S.prefs) { startPrefs(); return; }
-  const p = S.prefs, list = recommend(), showAi = S.ai.state === 'done';
+  const p = S.prefs, el = $('s-result');
   const sum = [p.who, lab(p.walk), lab(p.time), lab(p.view)].join(' · ');
-  const say = showAi ? 'AI가 고른 3곳이에요. 가기 전에 확인 필요는 꼭 봐 주세요.' : S.rain ? '비 오는 날이라 비 와도 갈 수 있는 곳에 점수를 더 줬어요.' : '고른 답이 맞을 때마다 점수를 더해서 3곳을 골랐어요.';
-  $('s-result').innerHTML = `
-    <div class="top"><div><div class="where">🍊 내 취향 · ${esc(sum)}</div><h2>이 3곳 어때요?</h2></div></div>
+  if (S.resultLoading || S.ai.state === 'loading') { el.innerHTML = loadingHTML(S.ai.state === 'loading' ? 'AI가 취향에 맞는 3곳과 코스를 쓰고 있어요.' : '고른 취향에 맞는 곳을 찾고 있어요.'); return; }
+  const list = recommend(), showAi = S.ai.state === 'done';
+  if (!showAi && !list.length) {
+    el.innerHTML = emptyHTML(sum);
+    $('rePrefs').onclick = startPrefs; $('resHome').onclick = () => go('home');
+    const wc = $('wxClear'); if (wc) wc.onclick = () => $('wxSun').click();
+    return;
+  }
+  const say = S.note || (showAi ? 'AI가 고른 3곳이에요. 가기 전에 확인 필요는 꼭 봐 주세요.' : S.rain ? '비 오는 날이라 ‘비 오는 날 가능’인 오름 중에서 골랐어요.' : '고른 답이 맞을 때마다 점수를 더해서 3곳을 골랐어요.');
+  el.innerHTML = `
+    <div class="top"><div><div class="where">🍊 내 취향 · ${esc(sum)}</div><h2>이 ${showAi ? 3 : list.length}곳 어때요?</h2></div></div>
     ${aiBoxHTML()}
-    <div class="gyul-line">${gyulSvg(30)}<span>${say}</span></div>
+    <div class="gyul-line">${gyulSvg(30)}<span>${esc(say)}</span></div>
     ${showAi ? aiCardsHTML(S.ai.recs) : ruleCardsHTML(list)}
-    <div class="stack"><button class="btn primary" type="button" id="rePrefs">취향 다시 고르기</button><button class="btn ghost" type="button" id="resHome">지금 갈 곳 전체 보기</button></div>
-    <p style="font-size:11.5px;color:var(--sub);margin:10px 2px 0">${showAi ? 'AI의 답은 oreums.json 안의 오름인지 검사했어요. ' : '점수 규칙: 동행 +3 · 체력 0~3 · 시간 0~3 · 풍경 +4' + (S.rain ? ' · 비 오는 날 가능 +3(어려움 −3)' : '') + '. '}오르는 시간·난이도·태그는 oreums.json 기준이고 대략적인 값이에요. 가기 전에 ‘확인 필요’를 꼭 봐 주세요.</p>`;
-  $('s-result').querySelectorAll('.card').forEach(c => c.onclick = () => openPlace(+c.dataset.i, 'result'));
+    <div class="stack"><button class="btn accent" type="button" id="copyRes">📋 결과 복사하기</button><button class="btn primary" type="button" id="reRec">다시 추천 받기</button><button class="btn ghost" type="button" id="rePrefs">취향 바꾸기</button><button class="btn ghost" type="button" id="resHome">지금 갈 곳 전체 보기</button></div>
+    <p style="font-size:11.5px;color:var(--sub);margin:10px 2px 0">${showAi ? 'AI의 답은 oreums.json 안의 오름인지 검사했어요. ' : '점수 규칙: 동행 +3 · 체력 0~3 · 시간 0~3 · 풍경 +4' + (S.rain ? ' · 비 오는 날 가능 +3(어려움 −3)' : '') + `. 점수 ${MIN_SCORE}점 이상만 추천해요. `}오르는 시간·난이도·태그는 oreums.json 기준이고 대략적인 값이에요. 가기 전에 ‘확인 필요’를 꼭 봐 주세요.</p>`;
+  const open = c => openPlace(+c.dataset.i, 'result');
+  el.querySelectorAll('.rcard').forEach(c => { c.onclick = () => open(c); c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } }; });
+  fixPhotos(el);
   $('rePrefs').onclick = startPrefs; $('resHome').onclick = () => go('home');
-  const ab = $('aiBtn'); if (ab) ab.onclick = getAiRecs;
+  $('copyRes').onclick = e => copyResult(e.currentTarget);
+  $('reRec').onclick = () => {
+    if (showAi) { S.note = ''; getAiRecs(); return; }          // AI 답이 떠 있으면 AI에게 다시 물어봄
+    const n = qualified().length;                               // 아니면 규칙 추천의 다음 3곳
+    S.page = (S.page || 0) + 1;
+    S.note = n <= 3 ? '맞는 오름이 이 정도뿐이라 같은 곳을 다시 보여 드려요.' : '';
+    showResultLoading(800);
+  };
+  const ab = $('aiBtn'); if (ab) ab.onclick = () => { S.note = ''; getAiRecs(); };
   const bk = $('aiBack'); if (bk) bk.onclick = () => { S.ai = { state: 'idle', recs: [], msg: '' }; renderResult(); };
 }
+
 function renderPrefEntry() {
   const el = $('prefEntry'), p = S.prefs;
   el.innerHTML = p

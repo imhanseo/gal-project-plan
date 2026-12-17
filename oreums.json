@@ -23,6 +23,7 @@
     {
       "id": 1,
       "name": "다랑쉬오름",
+      "image": "images/darangswi-oreum.png",
       "nickname": "오름의 여왕",
       "region": "동",
       "location": "제주시 구좌읍 세화리",
@@ -47,6 +48,7 @@
     {
       "id": 2,
       "name": "용눈이오름",
+      "image": "images/yongnuni-oreum.png",
       "nickname": null,
       "region": "동",
       "location": "제주시 구좌읍 종달리",
@@ -77,6 +79,7 @@
     {
       "id": 3,
       "name": "새별오름",
+      "image": "images/saebyeol-oreum.png",
       "nickname": null,
       "region": "서",
       "location": "제주시 애월읍 봉성리",
@@ -101,6 +104,7 @@
     {
       "id": 4,
       "name": "아부오름",
+      "image": "images/abu-oreum.png",
       "nickname": null,
       "region": "동",
       "location": "제주시 구좌읍 송당리",
@@ -242,6 +246,7 @@
     {
       "id": 13,
       "name": "사라봉",
+      "image": "images/sarabong.png",
       "region": "북",
       "location": "제주시 건입동",
       "climbMinutes": 15,
@@ -255,6 +260,7 @@
     {
       "id": 14,
       "name": "별도봉",
+      "image": "images/byeoldobong.png",
       "region": "북",
       "location": "제주시 화북동",
       "climbMinutes": 15,
@@ -268,6 +274,7 @@
     {
       "id": 15,
       "name": "도두봉",
+      "image": "images/dodubong.png",
       "region": "북",
       "location": "제주시 도두동",
       "climbMinutes": 10,
@@ -281,6 +288,7 @@
     {
       "id": 16,
       "name": "금오름",
+      "image": "images/geum-oreum.png",
       "region": "서",
       "location": "제주시 한림읍 금악리",
       "climbMinutes": 20,
